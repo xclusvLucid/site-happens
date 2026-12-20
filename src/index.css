@@ -1,0 +1,164 @@
+@import "tailwindcss";
+
+@theme {
+  --color-studio-bg: #080808;
+  --color-studio-secondary: #111111;
+  --color-studio-card: #171717;
+  --color-studio-text: #ffffff;
+  --color-studio-muted: #a0a0a0;
+  --color-studio-border: #292929;
+
+  --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-body: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-serif-editorial: "Cormorant Garamond", Georgia, serif;
+  --font-serif-soft: "Fraunces", Georgia, serif;
+  --font-mono-tech: "IBM Plex Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    background-color: #080808;
+    color: #ffffff;
+    font-family: var(--font-body);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: #080808;
+    color: #ffffff;
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+  }
+
+  :focus-visible {
+    outline: 2px solid #ffffff;
+    outline-offset: 2px;
+  }
+}
+
+.studio-link-underline {
+  position: relative;
+}
+
+.studio-link-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 100%;
+  height: 1px;
+  background-color: #ffffff;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 240ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.studio-link-underline:hover::after,
+.studio-link-underline:focus-visible::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-reveal {
+  animation: fadeInUp 700ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-reveal-delay-1 {
+  animation: fadeInUp 700ms cubic-bezier(0.16, 1, 0.3, 1) 100ms both;
+}
+
+.animate-reveal-delay-2 {
+  animation: fadeInUp 700ms cubic-bezier(0.16, 1, 0.3, 1) 200ms both;
+}
+
+.animate-fade-in {
+  animation: fadeIn 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-reveal,
+  .animate-reveal-delay-1,
+  .animate-reveal-delay-2,
+  .animate-fade-in {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+
+  .studio-link-underline::after {
+    transition: none;
+  }
+}
+
+/* Custom sleek video range slider */
+input[type="range"].studio-scrubber {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type="range"].studio-scrubber::-webkit-slider-runnable-track {
+  height: 2px;
+  background: #292929;
+}
+
+input[type="range"].studio-scrubber::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 10px;
+  height: 10px;
+  background: #ffffff;
+  border-radius: 9999px;
+  margin-top: -4px;
+  transition: transform 150ms ease;
+}
+
+input[type="range"].studio-scrubber:hover::-webkit-slider-thumb {
+  transform: scale(1.25);
+}
+
+input[type="range"].studio-scrubber::-moz-range-track {
+  height: 2px;
+  background: #292929;
+}
+
+input[type="range"].studio-scrubber::-moz-range-thumb {
+  width: 10px;
+  height: 10px;
+  background: #ffffff;
+  border: none;
+  border-radius: 9999px;
+}
